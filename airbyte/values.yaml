@@ -1,0 +1,19 @@
+global:
+  edition: community
+  airbyteUrl: http://airbyte.local
+  auth:
+    enabled: false
+
+  workloads:
+    resources:
+      mainContainer:
+        cpu:
+          request: "250m"
+          limit: "500m"
+        memory:
+          request: "512Mi"
+          limit: "1Gi"
+
+worker:
+  maxCheckWorkers: 1
+  maxSyncWorkers: 1

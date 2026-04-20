@@ -1,0 +1,45 @@
+architecture: standalone
+
+auth:
+  postgresPassword: postgres
+  database: magasinDB
+
+primary:
+  service:
+    type: NodePort
+    nodePorts:
+      postgresql: 30432
+  persistence:
+    enabled: true
+    size: 1Gi
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 300m
+      memory: 512Mi
+
+  configuration: |-
+    listen_addresses = '*'
+    wal_level = logical
+    max_replication_slots = 3
+    max_wal_senders = 3
+    max_connections = 30
+
+  pgHbaConfiguration: |-
+    local   all             all                               trust
+    host    all             all             127.0.0.1/32      md5
+    host    all             all             ::1/128           md5
+    host    all             all             0.0.0.0/0         md5
+    host    replication     all             0.0.0.0/0         md5
+
+metrics:
+  enabled: false
+
+volumePermissions:
+  enabled: false
+
+networkPolicy:
+  enabled: false
